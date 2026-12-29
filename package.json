@@ -1,0 +1,36 @@
+{
+  "name": "weft",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sisstem88 // Weft — High-craft local-first operational tracker with DuckDB, Tauri, and MCP",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 4173",
+    "desktop": "tauri dev",
+    "build:desktop": "tauri build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:rust": "cargo test -j 1 --manifest-path src-tauri/Cargo.toml --lib --test integration_tests"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.5.0",
+    "dictionary-of-colour-combinations": "^1.0.2",
+    "lucide-react": "^0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^5.1.2"
+  }
+}
