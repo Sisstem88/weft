@@ -634,6 +634,19 @@
       max-width: 58ch;
     }
 
+    .inline-app-link {
+      color: var(--text-ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-hairline);
+      transition: text-decoration-color 0.15s ease, color 0.15s ease;
+    }
+
+    .inline-app-link:hover {
+      text-decoration-color: var(--text-ink);
+    }
+
     [data-cipher] {
       font-variant-numeric: tabular-nums;
     }
@@ -938,18 +951,18 @@
         <div class="preview-caption-row">
           <div>
             <p class="note-eyebrow"
-               data-cipher="WHY WEAVE TRACKERS"
-               data-cipher-duration="640">WHY WEAVE TRACKERS</p>
+               data-cipher="STOP CHASING BROKEN SPREADSHEETS"
+               data-cipher-duration="640">STOP CHASING BROKEN SPREADSHEETS</p>
             <p class="note-body">
-              People type names three different ways in spreadsheets, columns drift, and VLOOKUPs snap. In Weft, you define each person, customer, or product once—so every tracker links cleanly and updates together.
+              Names get typed three different ways across five tabs, columns drift, and formulas break. In Weft, each person, customer, product, or supplier is stored once and shared everywhere&mdash;so every tracker stays clean and linked.
             </p>
           </div>
           <div>
             <p class="note-eyebrow"
-               data-cipher="LOCAL-FIRST ARCHITECTURE"
-               data-cipher-duration="640">LOCAL-FIRST ARCHITECTURE</p>
+               data-cipher="YOUR DATA STAYS ON YOUR MACHINE"
+               data-cipher-duration="640">YOUR DATA STAYS ON YOUR MACHINE</p>
             <p class="note-body">
-              Everything stays on your own machine in a local DuckDB database with an immutable audit log. No accounts, no subscriptions, and no cloud servers—export portable <code>.weft.json</code> backups whenever you like.
+              No accounts, no monthly seat fees, and no cloud servers. Everything runs locally on your device in a fast database with full change history and one-file <code>.weft.json</code> backups whenever you want to move or save your work.
             </p>
           </div>
         </div>
@@ -960,7 +973,7 @@
       <!-- =================================================================== -->
       <section aria-label="Core Capabilities" class="pillars-section">
 
-        <!-- Row 01: Structured Trackers & Shared Entities -->
+        <!-- Row 01: One Shared List Across Every Tracker -->
         <article class="pillar-row">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
@@ -975,71 +988,70 @@
           </div>
 
           <div class="pillar-content">
-            <h2 data-cipher="01 &mdash; STRUCTURED TRACKERS &amp; SHARED ENTITIES"
+            <h2 data-cipher="01 &mdash; ONE SHARED LIST ACROSS EVERY TRACKER"
                 data-cipher-duration="680"
-                aria-label="01 — STRUCTURED TRACKERS AND SHARED ENTITIES"
+                aria-label="01 — ONE SHARED LIST ACROSS EVERY TRACKER"
                 class="pillar-heading">
-              <span class="pillar-num">01 &mdash;</span> STRUCTURED TRACKERS &amp; SHARED ENTITIES
+              <span class="pillar-num">01 &mdash;</span> ONE SHARED LIST ACROSS EVERY TRACKER
             </h2>
             <p class="pillar-body">
-              Define staff, customers, products, suppliers, or custom entity types once in a canonical directory. Log entries rapidly with pinned sticky fields, Alt+1..9 presets, fuzzy comboboxes, and one-click undo—while every create, edit, soft-delete, and restore is recorded in an automatic audit log.
+              Enter a staff member, customer, product, or supplier once, then pick them across your Coaching, Disciplinary, Sales, Inventory, and RMA logs so names never drift or get mistyped. Click any name to see their full timeline across every tracker, or open the Weave Map to view every connection at a glance.
             </p>
           </div>
         </article>
 
-        <!-- Row 02: Visual Weave Map & Starter Templates -->
+        <!-- Row 02: Fast Daily Logging With Mistake Proofing -->
         <article class="pillar-row">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
               <rect x="3" y="4" width="36" height="28" rx="2" stroke="#111315" stroke-width="1.5" />
-              <line x1="15" y1="4" x2="15" y2="32" stroke="#DCDFE4" stroke-width="1.25" />
-              <circle cx="9" cy="12" r="2.2" fill="#111315" />
-              <circle cx="9" cy="24" r="2.2" fill="#5A5E66" />
-              <path d="M18 12 C23 12 24 24 29 24" stroke="#111315" stroke-width="1.5" fill="none" />
-              <path d="M18 24 C23 24 24 12 29 12" stroke="#969BA3" stroke-width="1.5" fill="none" />
-              <rect x="30" y="9.5" width="5" height="5" rx="1" fill="#111315" />
-              <rect x="30" y="21.5" width="5" height="5" rx="1" stroke="#111315" stroke-width="1.5" />
+              <line x1="3" y1="12" x2="39" y2="12" stroke="#DCDFE4" stroke-width="1.25" />
+              <rect x="8" y="17" width="12" height="3" rx="1" fill="#111315" />
+              <rect x="8" y="23" width="17" height="3" rx="1" fill="#5A5E66" />
+              <path d="M27 20L30.5 23.5L36 16.5" stroke="#111315" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
           <div class="pillar-content">
-            <h2 data-cipher="02 &mdash; VISUAL WEAVE MAP &amp; STARTER TEMPLATES"
+            <h2 data-cipher="02 &mdash; FAST DAILY LOGGING WITH MISTAKE PROOFING"
                 data-cipher-duration="680"
-                aria-label="02 — VISUAL WEAVE MAP AND STARTER TEMPLATES"
+                aria-label="02 — FAST DAILY LOGGING WITH MISTAKE PROOFING"
                 class="pillar-heading">
-              <span class="pillar-num">02 &mdash;</span> VISUAL WEAVE MAP &amp; STARTER TEMPLATES
+              <span class="pillar-num">02 &mdash;</span> FAST DAILY LOGGING WITH MISTAKE PROOFING
             </h2>
             <p class="pillar-body">
-              First launch starts on a clean blank slate. Build custom columns in plain English, drag in existing .csv or .xlsx spreadsheets, or pick one of five ready-made templates—Inventory, Sales Log, RMA Tracker, Coaching Feedback, and Disciplinary Log—then switch to the Weave Map to see every connection visually.
+              Built to feel faster than a spreadsheet from day one. Pin repeating fields so they stay filled as you log row after row, fill common entries with one-click Alt+1..9 presets, keep entries tidy with controlled drop-downs and instant Undo, and protect every record with soft-delete and an automatic &ldquo;who changed what&rdquo; history.
             </p>
           </div>
         </article>
 
-        <!-- Row 03: Embedded DuckDB, SQL Views & Parallax BI -->
+        <!-- Row 03: Rescue Old Spreadsheets & Send To Parallax -->
         <article class="pillar-row">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
-              <ellipse cx="15" cy="9" rx="11" ry="4" stroke="#111315" stroke-width="1.5" />
-              <path d="M4 9 V27 C4 29.2 8.9 31 15 31 C21.1 31 26 29.2 26 27 V9" stroke="#111315" stroke-width="1.5" fill="none" />
-              <path d="M4 18 C4 20.2 8.9 22 15 22 C21.1 22 26 20.2 26 18" stroke="#969BA3" stroke-width="1.2" fill="none" />
-              <path d="M29 18 H38 M34.5 14.5 L38 18 L34.5 21.5" stroke="#111315" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="3" y="5" width="20" height="26" rx="2" stroke="#111315" stroke-width="1.5" />
+              <line x1="3" y1="12" x2="23" y2="12" stroke="#DCDFE4" stroke-width="1.25" />
+              <line x1="12" y1="5" x2="12" y2="31" stroke="#DCDFE4" stroke-width="1.25" />
+              <rect x="6" y="16" width="4" height="2.5" fill="#5A5E66" />
+              <rect x="6" y="22" width="4" height="2.5" fill="#5A5E66" />
+              <path d="M27 18 H38 M34.5 14.5 L38 18 L34.5 21.5" stroke="#111315" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
 
           <div class="pillar-content">
-            <h2 data-cipher="03 &mdash; EMBEDDED DUCKDB, SQL VIEWS &amp; PARALLAX BI"
+            <h2 data-cipher="03 &mdash; RESCUE OLD SPREADSHEETS &amp; SEND TO PARALLAX"
                 data-cipher-duration="680"
-                aria-label="03 — EMBEDDED DUCKDB, SQL VIEWS AND PARALLAX BI"
+                aria-label="03 — RESCUE OLD SPREADSHEETS AND SEND TO PARALLAX"
                 class="pillar-heading">
-              <span class="pillar-num">03 &mdash;</span> EMBEDDED DUCKDB, SQL VIEWS &amp; PARALLAX BI
+              <span class="pillar-num">03 &mdash;</span> RESCUE OLD SPREADSHEETS &amp; SEND TO PARALLAX
             </h2>
             <p class="pillar-body">
-              Every tracker automatically maintains a typed read-only DuckDB view (v_&lt;slug&gt;) that resolves entity IDs to human names cleanly. Run read-only SQL queries directly inside Builder, stage .parquet snapshots straight to Parallax BI, or export portable .weft.json backups of your entire workspace.
+              Weft opens to a clean blank slate&mdash;never cluttered with fake sample data. Start with one of five ready-made templates (Inventory, Sales Log, RMA Tracker, Coaching Feedback, Disciplinary Log), drop in existing .csv or .xlsx files to turn messy columns into linked trackers, or push clean data straight into <a href="https://sisstem88.github.io/Parallax/" target="_blank" rel="noopener noreferrer" class="inline-app-link">Parallax &#8599;</a> charts without broken VLOOKUPs.
             </p>
           </div>
         </article>
 
-        <!-- Row 04: Sanzo Wada Theme Studio & Local MCP Server -->
+        <!-- Row 04: Private Local AI (Loom), Backups & Themes -->
         <article class="pillar-row">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <svg viewBox="0 0 48 36" width="48" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
@@ -1053,14 +1065,14 @@
           </div>
 
           <div class="pillar-content">
-            <h2 data-cipher="04 &mdash; SANZO WADA THEME STUDIO &amp; LOCAL MCP SERVER"
+            <h2 data-cipher="04 &mdash; PRIVATE LOCAL AI (LOOM), BACKUPS &amp; THEMES"
                 data-cipher-duration="680"
-                aria-label="04 — SANZO WADA THEME STUDIO AND LOCAL MCP SERVER"
+                aria-label="04 — PRIVATE LOCAL AI (LOOM), BACKUPS AND THEMES"
                 class="pillar-heading">
-              <span class="pillar-num">04 &mdash;</span> SANZO WADA THEME STUDIO &amp; LOCAL MCP SERVER
+              <span class="pillar-num">04 &mdash;</span> PRIVATE LOCAL AI (LOOM), BACKUPS &amp; THEMES
             </h2>
             <p class="pillar-body">
-              Customise Weft with all 348 Sanzo Wada two-, three-, and four-colour combinations in Dark Ink or Washi Paper mode—the four woven strands of the logo update live to match. Connect Loom or any Streamable HTTP MCP client to http://127.0.0.1:8788/mcp to inspect 19 local tools for building schemas and logging records privately.
+              Ask <a href="https://sisstem88.github.io/Loom/" target="_blank" rel="noopener noreferrer" class="inline-app-link">Loom &#8599;</a> in plain English to build a tracker, add columns, or log rows completely offline&mdash;nothing leaves your machine. Export your entire setup into a single .weft.json backup file anytime, and make the workspace yours with 348 Sanzo Wada colour palettes, a matching woven logo, and colourblind-friendly modes.
             </p>
           </div>
         </article>
