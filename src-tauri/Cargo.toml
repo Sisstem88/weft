@@ -6,7 +6,7 @@ authors = ["Sisstem88"]
 license = "GPL-3.0"
 edition = "2021"
 rust-version = "1.77.2"
-default-run = "weft-server"
+default-run = "weft-desktop"
 
 [lib]
 name = "weft_lib"
@@ -47,7 +47,7 @@ tempfile = "3"
 tower = { version = "0.5", features = ["util"] }
 
 [features]
-default = []
+default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
 
 [profile.dev.package.libduckdb-sys]
