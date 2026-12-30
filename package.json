@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173",
     "desktop": "tauri dev",
     "build:desktop": "tauri build",
+    "tauri": "tauri",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:rust": "cargo test -j 1 --manifest-path src-tauri/Cargo.toml --lib --test integration_tests"
