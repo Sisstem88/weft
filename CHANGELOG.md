@@ -2,7 +2,7 @@
 
 All notable changes to Weft are documented in this file.
 
-## [1.0.0] - 2026-12-29
+## [0.1.0] - 2026-12-30
 
 ### Added
 - **Blank-slate first launch** with explicit **Load Demo Workspace** and **Wipe / Reset Workspace** controls.
