@@ -1,170 +1,1357 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Weft — Local-First Operational Trackers with DuckDB &amp; MCP</title>
-  <meta name="description" content="Replace fragile spreadsheets with governed local-first operational trackers, shared entity weaving, embedded DuckDB SQL views, and a built-in MCP server." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weft — Local-First Operational Trackers | SISSTEM88</title>
+  <meta name="description" content="Replace fragile spreadsheets with local-first operational trackers that weave together through shared entities, embedded DuckDB SQL views, and a built-in MCP server." />
+  <meta name="theme-color" content="#F5F6F7" />
+  <link rel="canonical" href="https://sisstem88.github.io/weft/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:title" content="Weft — Local-First Operational Trackers" />
+  <meta property="og:description" content="Local-first operational trackers that weave together through shared entities, embedded DuckDB SQL views, and a built-in MCP server." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sisstem88.github.io/weft/" />
+  <meta property="og:image" content="https://sisstem88.github.io/weft/assets/weft-preview.png" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Weft — Local-First Operational Trackers" />
+  <meta name="twitter:description" content="Local-first operational trackers that weave together through shared entities, embedded DuckDB SQL views, and a built-in MCP server." />
+  <meta name="twitter:image" content="https://sisstem88.github.io/weft/assets/weft-preview.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Weft",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "macOS, Windows, Linux",
+      "softwareVersion": "1.0.0",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "url": "https://sisstem88.github.io/weft/",
+      "downloadUrl": "https://github.com/Sisstem88/weft/releases",
+      "image": "https://sisstem88.github.io/weft/assets/weft-preview.png",
+      "author": {
+        "@type": "Person",
+        "name": "James Edwards",
+        "url": "https://github.com/AnxAnd"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    }
+  </script>
+
   <style>
+    /* ===================================================================== */
+    /* 0. SELF-HOSTED FONTS (Zero third-party font requests)                 */
+    /* ===================================================================== */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('./fonts/inter-400.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-400.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Space Grotesk';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/space-grotesk-700.woff2') format('woff2');
+    }
+
+    /* ===================================================================== */
+    /* 1. DESIGN TOKENS & RESET (@sisstem88 Swiss-Grid Architectural System) */
+    /* ===================================================================== */
     :root {
-      --bg: #0f131a;
-      --surface: #171c26;
-      --elev: #1f2633;
-      --border: #2c3547;
-      --ink: #f3efe6;
-      --ink-muted: #9aa4b5;
-      --s1: #e06d53;
-      --s2: #57a99a;
-      --s3: #e6b85c;
-      --s4: #8c7ae6;
+      --bg-canvas: #F5F6F7;
+      --text-ink: #111315;
+      --text-slate: #5A5E66;
+      --border-hairline: #DCDFE4;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      padding: 0;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-    header {
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--text-ink);
+      color: #FFFFFF;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--text-ink);
+      outline-offset: 4px;
+    }
+
+    /* ===================================================================== */
+    /* 2. LAYOUT SHELL & TOP HEADER                                          */
+    /* ===================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 48px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      height: 64px;
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+      gap: 24px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.18em; font-size: 14px; }
-    .nav { display: flex; gap: 20px; font-size: 14px; }
-    .nav a { color: var(--ink-muted); text-decoration: none; }
-    .nav a:hover { color: var(--ink); }
-    .hero { padding: 72px 0 56px; }
-    .eyebrow {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--s2);
-      margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.02em; }
-    .lead { font-size: 18px; color: var(--ink-muted); max-width: 680px; margin: 0 0 28px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
+
+    .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--elev);
-      color: var(--ink);
+      gap: 12px;
+      padding: 8px 0;
     }
-    .btn-primary { background: var(--s1); border-color: var(--s1); color: #0f131a; }
-    .btn:hover { opacity: 0.92; }
-    .grid {
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-link {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-slate);
+      padding: 8px 0;
+      transition: color 0.15s ease;
+    }
+
+    .header-link:hover {
+      color: var(--text-ink);
+    }
+
+    /* ===================================================================== */
+    /* 3. TWO-COLUMN ASYMMETRIC HERO SECTION                                 */
+    /* ===================================================================== */
+    .hero-section {
+      padding: clamp(72px, 10vw, 108px) 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-icon-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    /* 3D Exploded Isometric Woven App Icon */
+    .weft-iso-stage {
+      perspective: 800px;
+      width: 84px;
+      height: 84px;
+      display: block;
+      border-radius: 19px;
+      overflow: visible;
+      cursor: pointer;
+      user-select: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .weft-iso-stack {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(0deg) rotateZ(0deg);
+      overflow: visible;
+    }
+
+    .weft-iso-layer {
+      position: absolute;
+      inset: 0;
+      width: 84px;
+      height: 84px;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateZ(0px);
+    }
+
+    .weft-iso-axis {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    @media (hover: hover) {
+      .weft-iso-stage:hover .weft-iso-stack {
+        transform: rotateX(52deg) rotateZ(-36deg) translateY(-4px);
+      }
+      .weft-iso-stage:hover .weft-layer-base {
+        transform: translateZ(0px);
+        filter: drop-shadow(0 18px 22px rgba(17, 19, 21, 0.22));
+      }
+      .weft-iso-stage:hover .weft-layer-1 {
+        transform: translateZ(18px);
+        filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+      }
+      .weft-iso-stage:hover .weft-layer-2 {
+        transform: translateZ(36px);
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.38));
+      }
+      .weft-iso-stage:hover .weft-layer-3 {
+        transform: translateZ(54px);
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.42));
+      }
+      .weft-iso-stage:hover .weft-layer-4 {
+        transform: translateZ(72px);
+        filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.45));
+      }
+      .weft-iso-stage:hover .weft-iso-axis {
+        opacity: 1;
+      }
+    }
+
+    .weft-iso-stage.is-exploded .weft-iso-stack,
+    .weft-iso-stage:focus-visible .weft-iso-stack {
+      transform: rotateX(52deg) rotateZ(-36deg) translateY(-4px);
+    }
+    .weft-iso-stage.is-exploded .weft-layer-base,
+    .weft-iso-stage:focus-visible .weft-layer-base {
+      transform: translateZ(0px);
+      filter: drop-shadow(0 18px 22px rgba(17, 19, 21, 0.22));
+    }
+    .weft-iso-stage.is-exploded .weft-layer-1,
+    .weft-iso-stage:focus-visible .weft-layer-1 {
+      transform: translateZ(18px);
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+    }
+    .weft-iso-stage.is-exploded .weft-layer-2,
+    .weft-iso-stage:focus-visible .weft-layer-2 {
+      transform: translateZ(36px);
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.38));
+    }
+    .weft-iso-stage.is-exploded .weft-layer-3,
+    .weft-iso-stage:focus-visible .weft-layer-3 {
+      transform: translateZ(54px);
+      filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.42));
+    }
+    .weft-iso-stage.is-exploded .weft-layer-4,
+    .weft-iso-stage:focus-visible .weft-layer-4 {
+      transform: translateZ(72px);
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.45));
+    }
+    .weft-iso-stage.is-exploded .weft-iso-axis,
+    .weft-iso-stage:focus-visible .weft-iso-axis {
+      opacity: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-slate);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--text-ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      font-family: var(--font-sans);
+      font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-slate);
+      max-width: 54ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 16px;
-      padding: 24px 0 64px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; font-size: 14px; color: var(--ink-muted); }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      background: var(--elev);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: var(--s3);
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 48px;
-      font-size: 13px;
-      color: var(--ink-muted);
+
+    .cta-primary-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      background-color: var(--text-ink);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 2px;
+      border: 1px solid var(--text-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #272B30;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      background-color: transparent;
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 2px;
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-ink);
+      background-color: rgba(17, 19, 21, 0.03);
+    }
+
+    .setup-meta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .setup-selector-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--text-slate);
+    }
+
+    .setup-selector-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-slate);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .setup-selector-btn:hover {
+      color: var(--text-ink);
+    }
+
+    .setup-selector-btn[aria-pressed="true"] {
+      font-weight: 600;
+      color: var(--text-ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .setup-sep {
+      color: var(--border-hairline);
+      user-select: none;
+    }
+
+    .secondary-link {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--text-slate);
+      padding: 6px 4px;
+      transition: color 0.15s ease;
+    }
+
+    .secondary-link:hover {
+      color: var(--text-ink);
+    }
+
+    .command-bar {
+      display: inline-flex;
+      align-items: center;
       gap: 12px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .command-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-ink);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-cmd-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--text-slate);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-cmd-btn:hover {
+      border-color: var(--text-ink);
+      color: var(--text-ink);
+    }
+
+    .setup-requirements {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--text-slate);
+    }
+
+    .os-package-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-slate);
+    }
+
+    .setup-requirements code {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-ink);
+    }
+
+    .preview-section {
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .preview-frame {
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #111315;
+    }
+
+    .preview-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .preview-caption-row {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 18px 20px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+    }
+
+    .note-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-slate);
+      margin-bottom: 6px;
+    }
+
+    .note-body {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-ink);
+    }
+
+    @media (max-width: 720px) {
+      .preview-caption-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===================================================================== */
+    /* 4. SINGLE-COLUMN VERTICAL LIST SWISS-GRID PILLARS SECTION             */
+    /* ===================================================================== */
+    .pillars-section {
+      width: 100%;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 28px;
+      align-items: flex-start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pillar-row:last-child {
+      border-bottom: none;
+    }
+
+    .pillar-icon-wrap {
+      width: 64px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-top: 2px;
+    }
+
+    .pillar-icon {
+      display: block;
+      height: 36px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .pillar-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pillar-heading {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.6875rem;
+      line-height: 1.4;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+      margin-bottom: 12px;
+    }
+
+    .pillar-heading .pillar-num {
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .pillar-body {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.625;
+      color: var(--text-slate);
+      max-width: 58ch;
+    }
+
+    [data-cipher] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===================================================================== */
+    /* 5. MINIMAL FOOTER                                                     */
+    /* ===================================================================== */
+    .site-footer {
+      padding: 28px 0;
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+    }
+
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--text-slate);
+    }
+
+    .footer-github-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-hairline);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .footer-github-link:hover {
+      color: var(--text-ink);
+      text-decoration-color: var(--text-ink);
+    }
+
+    /* ===================================================================== */
+    /* 6. RESPONSIVE BREAKPOINTS & REDUCED MOTION                            */
+    /* ===================================================================== */
+    @media (max-width: 720px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: flex-start;
+      }
+
+      .hero-icon-col {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .pillar-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 32px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .weft-iso-stack,
+      .weft-iso-layer,
+      .weft-iso-axis {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .weft-iso-axis {
+        opacity: 0 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#171c26" stroke="#2c3547" stroke-width="1.5"/>
-          <line x1="9" y1="6" x2="9" y2="26" stroke="#e06d53" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="23" y1="6" x2="23" y2="26" stroke="#57a99a" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="6" y1="11" x2="26" y2="11" stroke="#e6b85c" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="6" y1="21" x2="26" y2="21" stroke="#8c7ae6" stroke-width="2.4" stroke-linecap="round"/>
+  <div class="page-shell">
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP HEADER                                                         -->
+    <!-- ===================================================================== -->
+    <header class="site-header">
+      <a href="https://github.com/Sisstem88"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="SISSTEM88 on GitHub"
+         class="brand-lockup">
+        <!-- Flat Monochrome 2x2 SS88 Geometric Monogram -->
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12.2 3.5H5.8C4.8 3.5 4 4.3 4 5.3V6.9C4 7.9 4.8 8.7 5.8 8.7H10.4C11.4 8.7 12.2 9.5 12.2 10.5V11.2C12.2 12.2 11.4 13 10.4 13H4" stroke="#111315" stroke-width="2.2" stroke-linecap="square" />
+          <path d="M24 3.5H17.6C16.6 3.5 15.8 4.3 15.8 5.3V6.9C15.8 7.9 16.6 8.7 17.6 8.7H22.2C23.2 8.7 24 9.5 24 10.5V11.2C24 12.2 23.2 13 22.2 13H15.8" stroke="#111315" stroke-width="2.2" stroke-linecap="square" />
+          <rect x="4.2" y="15.8" width="7.8" height="4.2" rx="1.6" stroke="#111315" stroke-width="2.1" />
+          <rect x="4.2" y="20" width="7.8" height="4.5" rx="1.7" stroke="#111315" stroke-width="2.1" />
+          <rect x="16" y="15.8" width="7.8" height="4.2" rx="1.6" stroke="#111315" stroke-width="2.1" />
+          <rect x="16" y="20" width="7.8" height="4.5" rx="1.7" stroke="#111315" stroke-width="2.1" />
         </svg>
-        <span>WEFT</span>
-      </div>
-      <nav class="nav">
-        <a href="#features">Features</a>
-        <a href="https://github.com/Sisstem88/weft">GitHub</a>
-        <a href="https://github.com/Sisstem88/weft/releases">Releases</a>
+        <span class="brand-wordmark">SISSTEM88</span>
+      </a>
+
+      <nav aria-label="Primary links" class="header-nav">
+        <a href="https://github.com/Sisstem88/weft/blob/main/docs/WEFT_USER_GUIDE.md"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-link">
+          User Guide &#8599;
+        </a>
+        <a href="https://github.com/Sisstem88/weft"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-link">
+          GitHub &#8599;
+        </a>
       </nav>
     </header>
 
+    <!-- ===================================================================== -->
+    <!-- 2. TWO-COLUMN ASYMMETRIC HERO SECTION                                 -->
+    <!-- ===================================================================== -->
     <main>
-      <section class="hero">
-        <span class="eyebrow">Sisstem88 · Local-First · Open Source (GPL-3.0)</span>
-        <h1>Structured operational trackers that weave together locally.</h1>
-        <p class="lead">
-          Weft replaces brittle spreadsheets with governed operational trackers backed by embedded DuckDB, shared canonical entities, visual weave mapping, and a built-in MCP server for local AI assistants.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Sisstem88/weft/releases">Download Desktop App</a>
-          <a class="btn" href="https://github.com/Sisstem88/weft">View Source on GitHub</a>
+      <section aria-labelledby="hero-title" class="hero-section">
+
+        <!-- Left Column: Exploded Isometric Woven App Icon (from Weft's proper woven mark) -->
+        <div class="hero-icon-col">
+          <button type="button"
+                  id="weft-iso-trigger"
+                  class="weft-iso-stage"
+                  aria-pressed="false"
+                  aria-label="Weft application icon — hover or tap to inspect woven warp and weft layers in exploded isometric view">
+            <div class="weft-iso-stack">
+
+              <!-- Base Layer (Z = 0px): Obsidian Rounded Squircle Tile & Subtle Axis Ticks -->
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" class="weft-iso-layer weft-layer-base" aria-hidden="true">
+                <defs>
+                  <radialGradient id="weft-mono-glow" cx="50%" cy="50%" r="46%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+                    <stop offset="65%" stop-color="#969BA3" stop-opacity="0.04" />
+                    <stop offset="100%" stop-color="#18191B" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect x="1.5" y="1.5" width="81" height="81" rx="19" fill="#18191B" stroke="#2D3035" stroke-width="1.25" />
+                <circle cx="42" cy="42" r="32" fill="url(#weft-mono-glow)" />
+                <g class="weft-iso-axis" stroke="#6E7278" stroke-width="0.75" stroke-opacity="0.55">
+                  <line x1="42" y1="8" x2="42" y2="11" />
+                  <line x1="42" y1="73" x2="42" y2="76" />
+                  <line x1="8" y1="42" x2="11" y2="42" />
+                  <line x1="73" y1="42" x2="76" y2="42" />
+                </g>
+              </svg>
+
+              <!-- Layer 1 (Z = 18px): Left Vertical Warp Strand -->
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" class="weft-iso-layer weft-layer-1" aria-hidden="true">
+                <g transform="scale(1.3125)">
+                  <path d="M22.5 11 C26.5 21 26.5 26 23 33 C19.5 40 19.5 45 23.5 53" stroke="#6E7278" stroke-width="5.8" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Layer 2 (Z = 36px): Right Vertical Warp Strand -->
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" class="weft-iso-layer weft-layer-2" aria-hidden="true">
+                <g transform="scale(1.3125)">
+                  <path d="M41.5 11 C45.5 21 45.5 26 42 33 C38.5 40 38.5 45 42.5 53" stroke="#969BA3" stroke-width="5.8" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Layer 3 (Z = 54px): Top Horizontal Weft + Right Over-Weave -->
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" class="weft-iso-layer weft-layer-3" aria-hidden="true">
+                <g transform="scale(1.3125)">
+                  <path d="M11 23 C20 19.5 27 19.5 34 22.8 C40 25.5 46 25.5 53 22.5" stroke="#18191B" stroke-width="9.2" stroke-linecap="round" />
+                  <path d="M11 23 C20 19.5 27 19.5 34 22.8 C40 25.5 46 25.5 53 22.5" stroke="#E5E7EB" stroke-width="5.8" stroke-linecap="round" />
+                  <path d="M44.2 18.5 C44.8 22.2 44.3 25.8 43 29" stroke="#18191B" stroke-width="9.2" stroke-linecap="butt" />
+                  <path d="M43.8 17.5 C45 21.5 44.6 26 42.6 30" stroke="#969BA3" stroke-width="5.8" stroke-linecap="round" />
+                </g>
+              </svg>
+
+              <!-- Layer 4 (Z = 72px): Bottom Horizontal Weft + Left Over-Weave -->
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" class="weft-iso-layer weft-layer-4" aria-hidden="true">
+                <g transform="scale(1.3125)">
+                  <path d="M11 41.5 C20 38 27 38 34 41.2 C40 44 46 44 53 41" stroke="#18191B" stroke-width="9.2" stroke-linecap="round" />
+                  <path d="M11 41.5 C20 38 27 38 34 41.2 C40 44 46 44 53 41" stroke="#F5F6F7" stroke-width="5.8" stroke-linecap="round" />
+                  <path d="M21.4 36.2 C20.1 39.8 20.1 43.2 21.6 47" stroke="#18191B" stroke-width="9.2" stroke-linecap="butt" />
+                  <path d="M21.8 35.2 C20.1 39.5 20.1 43.8 22 48" stroke="#969BA3" stroke-width="5.8" stroke-linecap="round" />
+                </g>
+              </svg>
+
+            </div>
+          </button>
+        </div>
+
+        <!-- Right Column: Eyebrow, Cipher Title, Subtitle & Quick Start Switcher -->
+        <div>
+          <p class="hero-eyebrow"
+             data-cipher="LOCAL-FIRST OPERATIONAL TRACKERS &middot; v1.0.0 &middot; GPLv3"
+             data-cipher-duration="760">
+            LOCAL-FIRST OPERATIONAL TRACKERS &middot; v1.0.0 &middot; GPLv3
+          </p>
+
+          <h1 id="hero-title"
+              data-cipher="Weft"
+              data-cipher-duration="780"
+              aria-label="Weft"
+              class="hero-title">
+            Weft
+          </h1>
+
+          <p class="hero-description">
+            Spreadsheets start simple, then quietly turn into a mess. Weft replaces them with clean operational trackers that weave together locally&mdash;backed by DuckDB, shared entities, and a built-in MCP server.
+          </p>
+
+          <div class="hero-actions">
+            <div class="cta-primary-row">
+              <a id="primary-download-btn"
+                 href="https://github.com/Sisstem88/weft/releases/latest"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-primary">
+                <span id="primary-download-label">Download for macOS</span>
+              </a>
+              <a href="https://github.com/Sisstem88/weft/blob/main/docs/WEFT_USER_GUIDE.md"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="btn-secondary">
+                Read User Guide
+              </a>
+            </div>
+
+            <div class="setup-meta-stack">
+              <div class="setup-selector-row" role="group" aria-label="Select desktop operating system">
+                <button type="button" class="setup-selector-btn" data-os="macos" aria-pressed="true">macOS</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <button type="button" class="setup-selector-btn" data-os="windows" aria-pressed="false">Windows</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <button type="button" class="setup-selector-btn" data-os="linux" aria-pressed="false">Linux</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <span id="os-package-meta" class="os-package-meta" aria-live="polite">.dmg &middot; Apple Silicon &amp; Intel</span>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <a href="https://github.com/Sisstem88/weft/releases"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="secondary-link">
+                  All Releases &#8599;
+                </a>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <a href="https://github.com/Sisstem88/weft"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="secondary-link">
+                  Source &#8599;
+                </a>
+              </div>
+
+              <div class="setup-selector-row" role="group" aria-label="Choose developer setup command">
+                <button type="button" class="setup-selector-btn" data-setup="desktop" aria-pressed="true">Desktop App</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <button type="button" class="setup-selector-btn" data-setup="server" aria-pressed="false">Server + Web UI</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <button type="button" class="setup-selector-btn" data-setup="mcp" aria-pressed="false">MCP Endpoint</button>
+                <span class="setup-sep" aria-hidden="true">&middot;</span>
+                <button type="button" class="setup-selector-btn" data-setup="test" aria-pressed="false">Test &amp; Build</button>
+              </div>
+
+              <div class="command-bar">
+                <code id="setup-command-text" class="command-text" aria-live="polite">git clone https://github.com/Sisstem88/weft.git &amp;&amp; cd weft &amp;&amp; npm install &amp;&amp; npm run desktop</code>
+                <button type="button" id="copy-cmd-btn" class="copy-cmd-btn">Copy</button>
+              </div>
+              <p class="setup-requirements">
+                Open source (GPLv3) &middot; Native Tauri desktop app with embedded DuckDB &middot; Unsigned builds: on macOS right-click &rarr; Open (or run <code>xattr -cr</code>); on Windows click <em>More info</em> &rarr; <em>Run anyway</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2B. APPLICATION SCREENSHOT & CORE PREMISE                           -->
+      <!-- =================================================================== -->
+      <section aria-label="Application preview" class="preview-section">
+        <div class="preview-frame">
+          <img src="./assets/weft-preview.png"
+               alt="Weft operational tracker interface showing Quick-Log rail, colour-coded status ledger, shared entities, and live MCP indicator"
+               width="1440"
+               height="900"
+               loading="eager" />
+        </div>
+
+        <div class="preview-caption-row">
+          <div>
+            <p class="note-eyebrow"
+               data-cipher="WHY WEAVE TRACKERS"
+               data-cipher-duration="640">WHY WEAVE TRACKERS</p>
+            <p class="note-body">
+              People type names three different ways in spreadsheets, columns drift, and VLOOKUPs snap. In Weft, you define each person, customer, or product once—so every tracker links cleanly and updates together.
+            </p>
+          </div>
+          <div>
+            <p class="note-eyebrow"
+               data-cipher="LOCAL-FIRST ARCHITECTURE"
+               data-cipher-duration="640">LOCAL-FIRST ARCHITECTURE</p>
+            <p class="note-body">
+              Everything stays on your own machine in a local DuckDB database with an immutable audit log. No accounts, no subscriptions, and no cloud servers—export portable <code>.weft.json</code> backups whenever you like.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="features" class="grid">
-        <article class="card">
-          <h3>Shared Entity Weaving</h3>
-          <p>Define staff, customers, products, or suppliers once and link them across Inventory, Sales, RMA, and Coaching trackers. Inspect cross-tracker timelines and the live Weave Map.</p>
+      <!-- =================================================================== -->
+      <!-- 3. SINGLE-COLUMN VERTICAL LIST SWISS-GRID PILLARS SECTION           -->
+      <!-- =================================================================== -->
+      <section aria-label="Core Capabilities" class="pillars-section">
+
+        <!-- Row 01: Structured Trackers & Shared Entities -->
+        <article class="pillar-row">
+          <div class="pillar-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
+              <circle cx="9" cy="10" r="4" fill="#111315" />
+              <circle cx="9" cy="26" r="4" stroke="#5A5E66" stroke-width="1.5" fill="#F5F6F7" />
+              <rect x="24" y="6" width="15" height="8" rx="1.5" fill="#111315" />
+              <rect x="24" y="22" width="15" height="8" rx="1.5" stroke="#111315" stroke-width="1.5" fill="#F5F6F7" />
+              <line x1="13" y1="10" x2="24" y2="10" stroke="#111315" stroke-width="1.5" />
+              <line x1="13" y1="26" x2="24" y2="26" stroke="#5A5E66" stroke-width="1.5" />
+              <line x1="13" y1="10" x2="24" y2="26" stroke="#969BA3" stroke-width="1.2" stroke-dasharray="2.5 2" />
+            </svg>
+          </div>
+
+          <div class="pillar-content">
+            <h2 data-cipher="01 &mdash; STRUCTURED TRACKERS &amp; SHARED ENTITIES"
+                data-cipher-duration="680"
+                aria-label="01 — STRUCTURED TRACKERS AND SHARED ENTITIES"
+                class="pillar-heading">
+              <span class="pillar-num">01 &mdash;</span> STRUCTURED TRACKERS &amp; SHARED ENTITIES
+            </h2>
+            <p class="pillar-body">
+              Define staff, customers, products, suppliers, or custom entity types once in a canonical directory. Log entries rapidly with pinned sticky fields, Alt+1..9 presets, fuzzy comboboxes, and one-click undo—while every create, edit, soft-delete, and restore is recorded in an automatic audit log.
+            </p>
+          </div>
         </article>
-        <article class="card">
-          <h3>Embedded DuckDB &amp; Parallax</h3>
-          <p>Every tracker generates a typed read-only SQL view (<code>v_&lt;slug&gt;</code>). Run read-only SQL queries and stage <code>.parquet</code> snapshots directly for Parallax BI.</p>
+
+        <!-- Row 02: Visual Weave Map & Starter Templates -->
+        <article class="pillar-row">
+          <div class="pillar-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
+              <rect x="3" y="4" width="36" height="28" rx="2" stroke="#111315" stroke-width="1.5" />
+              <line x1="15" y1="4" x2="15" y2="32" stroke="#DCDFE4" stroke-width="1.25" />
+              <circle cx="9" cy="12" r="2.2" fill="#111315" />
+              <circle cx="9" cy="24" r="2.2" fill="#5A5E66" />
+              <path d="M18 12 C23 12 24 24 29 24" stroke="#111315" stroke-width="1.5" fill="none" />
+              <path d="M18 24 C23 24 24 12 29 12" stroke="#969BA3" stroke-width="1.5" fill="none" />
+              <rect x="30" y="9.5" width="5" height="5" rx="1" fill="#111315" />
+              <rect x="30" y="21.5" width="5" height="5" rx="1" stroke="#111315" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="pillar-content">
+            <h2 data-cipher="02 &mdash; VISUAL WEAVE MAP &amp; STARTER TEMPLATES"
+                data-cipher-duration="680"
+                aria-label="02 — VISUAL WEAVE MAP AND STARTER TEMPLATES"
+                class="pillar-heading">
+              <span class="pillar-num">02 &mdash;</span> VISUAL WEAVE MAP &amp; STARTER TEMPLATES
+            </h2>
+            <p class="pillar-body">
+              First launch starts on a clean blank slate. Build custom columns in plain English, drag in existing .csv or .xlsx spreadsheets, or pick one of five ready-made templates—Inventory, Sales Log, RMA Tracker, Coaching Feedback, and Disciplinary Log—then switch to the Weave Map to see every connection visually.
+            </p>
+          </div>
         </article>
-        <article class="card">
-          <h3>Built-in MCP Server (19 Tools)</h3>
-          <p>Connect Loom or any Streamable HTTP MCP client to <code>http://127.0.0.1:8788/mcp</code> to design schemas, log entries, and query your data 100% locally.</p>
+
+        <!-- Row 03: Embedded DuckDB, SQL Views & Parallax BI -->
+        <article class="pillar-row">
+          <div class="pillar-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 42 36" width="42" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
+              <ellipse cx="15" cy="9" rx="11" ry="4" stroke="#111315" stroke-width="1.5" />
+              <path d="M4 9 V27 C4 29.2 8.9 31 15 31 C21.1 31 26 29.2 26 27 V9" stroke="#111315" stroke-width="1.5" fill="none" />
+              <path d="M4 18 C4 20.2 8.9 22 15 22 C21.1 22 26 20.2 26 18" stroke="#969BA3" stroke-width="1.2" fill="none" />
+              <path d="M29 18 H38 M34.5 14.5 L38 18 L34.5 21.5" stroke="#111315" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="pillar-content">
+            <h2 data-cipher="03 &mdash; EMBEDDED DUCKDB, SQL VIEWS &amp; PARALLAX BI"
+                data-cipher-duration="680"
+                aria-label="03 — EMBEDDED DUCKDB, SQL VIEWS AND PARALLAX BI"
+                class="pillar-heading">
+              <span class="pillar-num">03 &mdash;</span> EMBEDDED DUCKDB, SQL VIEWS &amp; PARALLAX BI
+            </h2>
+            <p class="pillar-body">
+              Every tracker automatically maintains a typed read-only DuckDB view (v_&lt;slug&gt;) that resolves entity IDs to human names cleanly. Run read-only SQL queries directly inside Builder, stage .parquet snapshots straight to Parallax BI, or export portable .weft.json backups of your entire workspace.
+            </p>
+          </div>
         </article>
-        <article class="card">
-          <h3>1-Click Starter Templates</h3>
-          <p>Start from a clean blank slate or load pre-wired templates for Inventory, Sales Log, RMA Tracker, Coaching Feedback, and Disciplinary Log.</p>
+
+        <!-- Row 04: Sanzo Wada Theme Studio & Local MCP Server -->
+        <article class="pillar-row">
+          <div class="pillar-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 48 36" width="48" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" class="pillar-icon">
+              <rect x="5" y="3" width="38" height="26" rx="2" stroke="#111315" stroke-width="1.5" />
+              <line x1="2" y1="33" x2="46" y2="33" stroke="#111315" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="20" y1="29" x2="28" y2="29" stroke="#111315" stroke-width="1.5" />
+              <circle cx="17" cy="16" r="4" fill="#111315" />
+              <circle cx="24" cy="16" r="4" fill="#5A5E66" />
+              <circle cx="31" cy="16" r="4" stroke="#111315" stroke-width="1.5" fill="#F5F6F7" />
+            </svg>
+          </div>
+
+          <div class="pillar-content">
+            <h2 data-cipher="04 &mdash; SANZO WADA THEME STUDIO &amp; LOCAL MCP SERVER"
+                data-cipher-duration="680"
+                aria-label="04 — SANZO WADA THEME STUDIO AND LOCAL MCP SERVER"
+                class="pillar-heading">
+              <span class="pillar-num">04 &mdash;</span> SANZO WADA THEME STUDIO &amp; LOCAL MCP SERVER
+            </h2>
+            <p class="pillar-body">
+              Customise Weft with all 348 Sanzo Wada two-, three-, and four-colour combinations in Dark Ink or Washi Paper mode—the four woven strands of the logo update live to match. Connect Loom or any Streamable HTTP MCP client to http://127.0.0.1:8788/mcp to inspect 19 local tools for building schemas and logging records privately.
+            </p>
+          </div>
         </article>
-        <article class="card">
-          <h3>Portable .weft.json Backups</h3>
-          <p>Export or restore your entire workspace — trackers, columns, presets, shared entities, records, and audit trail — in a single portable JSON file.</p>
-        </article>
-        <article class="card">
-          <h3>348 Sanzo Wada Palettes</h3>
-          <p>Customise Weft with all 348 Sanzo Wada 2-, 3-, and 4-colour combinations in Dark Ink or Washi Paper polarity, with colourblind modes and a reactive logo.</p>
-        </article>
+
       </section>
     </main>
 
-    <footer>
-      <span>Sisstem88 // Weft — 100% Local-First</span>
-      <span>Licensed under GNU GPL v3.0</span>
+    <!-- ===================================================================== -->
+    <!-- 4. MINIMAL FOOTER                                                     -->
+    <!-- ===================================================================== -->
+    <footer class="site-footer">
+      <a href="https://github.com/Sisstem88"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="footer-brand">
+        <svg viewBox="0 0 28 28" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12.2 3.5H5.8C4.8 3.5 4 4.3 4 5.3V6.9C4 7.9 4.8 8.7 5.8 8.7H10.4C11.4 8.7 12.2 9.5 12.2 10.5V11.2C12.2 12.2 11.4 13 10.4 13H4" stroke="#111315" stroke-width="2.4" stroke-linecap="square" />
+          <path d="M24 3.5H17.6C16.6 3.5 15.8 4.3 15.8 5.3V6.9C15.8 7.9 16.6 8.7 17.6 8.7H22.2C23.2 8.7 24 9.5 24 10.5V11.2C24 12.2 23.2 13 22.2 13H15.8" stroke="#111315" stroke-width="2.4" stroke-linecap="square" />
+          <rect x="4.2" y="15.8" width="7.8" height="4.2" rx="1.6" stroke="#111315" stroke-width="2.2" />
+          <rect x="4.2" y="20" width="7.8" height="4.5" rx="1.7" stroke="#111315" stroke-width="2.2" />
+          <rect x="16" y="15.8" width="7.8" height="4.2" rx="1.6" stroke="#111315" stroke-width="2.2" />
+          <rect x="16" y="20" width="7.8" height="4.5" rx="1.7" stroke="#111315" stroke-width="2.2" />
+        </svg>
+        <span class="footer-wordmark">SISSTEM88</span>
+      </a>
+
+      <div class="footer-right">
+        <span>GPLv3 &middot; Local-first operational trackers</span>
+        <span aria-hidden="true" class="setup-sep">&middot;</span>
+        <a href="mailto:sisstem88@gmail.com" class="footer-github-link">sisstem88@gmail.com</a>
+        <span aria-hidden="true" class="setup-sep">&middot;</span>
+        <a href="https://github.com/Sisstem88/weft/issues"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-github-link">
+          Issues
+        </a>
+        <span aria-hidden="true" class="setup-sep">&middot;</span>
+        <a href="https://github.com/Sisstem88/weft"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-github-link">
+          GitHub
+        </a>
+      </div>
     </footer>
+
   </div>
+
+  <!-- ======================================================================= -->
+  <!-- INTERACTIVE COMMAND SWITCHER, ISO ICON & CIPHER HEADINGS                -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const PLATFORM_TARGETS = {
+        macos: {
+          label: 'Download for macOS',
+          format: '.dmg \u00B7 Apple Silicon & Intel',
+          url: 'https://github.com/Sisstem88/weft/releases/latest',
+        },
+        windows: {
+          label: 'Download for Windows',
+          format: '.exe / .msi \u00B7 x64',
+          url: 'https://github.com/Sisstem88/weft/releases/latest',
+        },
+        linux: {
+          label: 'Download for Linux',
+          format: '.AppImage / .deb / .rpm \u00B7 x86_64',
+          url: 'https://github.com/Sisstem88/weft/releases/latest',
+        },
+      };
+
+      const downloadBtn = document.getElementById('primary-download-btn');
+      const downloadLabel = document.getElementById('primary-download-label');
+      const formatMeta = document.getElementById('os-package-meta');
+      const osBtns = document.querySelectorAll('.setup-selector-btn[data-os]');
+
+      function selectPlatform(osKey) {
+        const key = PLATFORM_TARGETS[osKey] ? osKey : 'macos';
+        const target = PLATFORM_TARGETS[key];
+        if (downloadBtn) downloadBtn.setAttribute('href', target.url);
+        if (downloadLabel) downloadLabel.textContent = target.label;
+        if (formatMeta) formatMeta.textContent = target.format;
+        osBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.os === key ? 'true' : 'false');
+        });
+      }
+
+      osBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.os) selectPlatform(btn.dataset.os);
+        });
+      });
+
+      function detectVisitorOS() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const platform = (navigator.platform || '').toLowerCase();
+        if (ua.indexOf('win') !== -1 || platform.indexOf('win') !== -1) return 'windows';
+        if ((ua.indexOf('linux') !== -1 || platform.indexOf('linux') !== -1) && ua.indexOf('android') === -1) {
+          return 'linux';
+        }
+        return 'macos';
+      }
+
+      selectPlatform(detectVisitorOS());
+
+      const SETUP_COMMANDS = {
+        desktop: 'git clone https://github.com/Sisstem88/weft.git && cd weft && npm install && npm run desktop',
+        server: 'cargo run --manifest-path src-tauri/Cargo.toml --bin weft-server & npm run dev',
+        mcp: 'curl -s -X POST http://127.0.0.1:8788/mcp -H "Content-Type: application/json" -d \'{"jsonrpc":"2.0","id":1,"method":"tools/list"}\'',
+        test: 'npm run typecheck && npm test && npm run build && npm run test:rust',
+      };
+
+      const commandTextEl = document.getElementById('setup-command-text');
+      const copyCmdBtn = document.getElementById('copy-cmd-btn');
+      const setupBtns = document.querySelectorAll('.setup-selector-btn[data-setup]');
+
+      function selectSetup(key) {
+        const cmd = SETUP_COMMANDS[key] || SETUP_COMMANDS.desktop;
+        if (commandTextEl) commandTextEl.textContent = cmd;
+        setupBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.setup === key ? 'true' : 'false');
+        });
+      }
+
+      setupBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectSetup(btn.dataset.setup);
+        });
+      });
+
+      if (copyCmdBtn && commandTextEl) {
+        copyCmdBtn.addEventListener('click', async function () {
+          const text = commandTextEl.textContent || '';
+          try {
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+              throw new Error('Clipboard API unavailable');
+            }
+            await navigator.clipboard.writeText(text);
+            copyCmdBtn.textContent = 'Copied';
+            setTimeout(function () {
+              copyCmdBtn.textContent = 'Copy';
+            }, 1600);
+          } catch (_) {
+            copyCmdBtn.textContent = 'Copy failed';
+            setTimeout(function () {
+              copyCmdBtn.textContent = 'Copy';
+            }, 2000);
+          }
+        });
+      }
+
+      const isoTrigger = document.getElementById('weft-iso-trigger');
+
+      if (isoTrigger) {
+        function syncIsoMotionAccessibility() {
+          if (prefersReducedMotion.matches) {
+            isoTrigger.classList.remove('is-exploded');
+            isoTrigger.disabled = true;
+            isoTrigger.removeAttribute('aria-pressed');
+          } else {
+            isoTrigger.disabled = false;
+            if (!isoTrigger.hasAttribute('aria-pressed')) {
+              isoTrigger.setAttribute('aria-pressed', 'false');
+            }
+          }
+        }
+        syncIsoMotionAccessibility();
+        if (typeof prefersReducedMotion.addEventListener === 'function') {
+          prefersReducedMotion.addEventListener('change', syncIsoMotionAccessibility);
+        }
+
+        function toggleExploded(forceState) {
+          if (prefersReducedMotion.matches) return;
+          const nextState =
+            typeof forceState === 'boolean'
+              ? forceState
+              : !isoTrigger.classList.contains('is-exploded');
+          isoTrigger.classList.toggle('is-exploded', nextState);
+          isoTrigger.setAttribute('aria-pressed', String(nextState));
+        }
+
+        isoTrigger.addEventListener('click', function () {
+          toggleExploded();
+        });
+
+        isoTrigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            toggleExploded(false);
+          }
+        });
+      }
+
+      const CIPHER_GLYPHS = '0123456789ABCDEF/\\|+-=#*';
+      const cipherHeadings = document.querySelectorAll('[data-cipher]');
+
+      function collectTextNodes(root) {
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        let current;
+        while ((current = walker.nextNode())) {
+          if (current.nodeValue && current.nodeValue.trim().length > 0) {
+            nodes.push({
+              node: current,
+              original: current.nodeValue,
+            });
+          }
+        }
+        return nodes;
+      }
+
+      function decodeHeading(el) {
+        if (prefersReducedMotion.matches) return;
+
+        if (el._cipherFrameId) {
+          cancelAnimationFrame(el._cipherFrameId);
+        }
+
+        if (!el._cipherSegments) {
+          el._cipherSegments = collectTextNodes(el);
+        }
+
+        const segments = el._cipherSegments;
+        const totalChars = segments.reduce(function (sum, seg) {
+          return sum + seg.original.length;
+        }, 0);
+        const duration = Number(el.dataset.cipherDuration) || 650;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 2.2);
+          const resolvedCount = Math.floor(eased * totalChars);
+
+          let globalIndex = 0;
+          for (let s = 0; s < segments.length; s++) {
+            const seg = segments[s];
+            const original = seg.original;
+            let output = '';
+
+            for (let i = 0; i < original.length; i++) {
+              const ch = original[i];
+              if (/\s/.test(ch) || ch === '\u2014' || globalIndex < resolvedCount || progress >= 1) {
+                output += ch;
+              } else {
+                const glyphIdx = Math.floor(Math.random() * CIPHER_GLYPHS.length);
+                output += CIPHER_GLYPHS[glyphIdx];
+              }
+              globalIndex++;
+            }
+
+            seg.node.nodeValue = output;
+          }
+
+          if (progress < 1) {
+            el._cipherFrameId = requestAnimationFrame(step);
+          } else {
+            el._cipherFrameId = null;
+          }
+        }
+
+        el._cipherFrameId = requestAnimationFrame(step);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const cipherObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                decodeHeading(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        cipherHeadings.forEach(function (heading) {
+          cipherObserver.observe(heading);
+        });
+      } else {
+        cipherHeadings.forEach(function (heading) {
+          decodeHeading(heading);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
