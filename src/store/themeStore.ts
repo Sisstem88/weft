@@ -66,6 +66,34 @@ export const BUILTIN_THEMES: ThemePreset[] = [
     },
   },
   {
+    id: 'sisstem88-monochrome',
+    name: 'Sisstem88 Monochrome',
+    category: 'Sisstem88',
+    description: 'Architectural obsidian monochrome with pure silver and graphite hierarchy matching the Sisstem88 suite.',
+    tokens: {
+      bgCanvas: '#0F1115',
+      bgSurface: '#15181E',
+      bgElev: '#1D2129',
+      bgHover: '#262B35',
+      inkPrimary: '#F3F4F6',
+      inkSecondary: '#CBD5E1',
+      inkMuted: '#94A3B8',
+      borderHairline: 'rgba(51, 58, 71, 0.72)',
+      borderStrong: 'rgba(90, 99, 115, 0.9)',
+      accentPrimary: '#E5E7EB',
+      accentSecondary: '#9CA3AF',
+      accentGlow: 'rgba(229, 231, 235, 0.16)',
+      tonePositive: '#E5E7EB',
+      toneWarning: '#B4B9C1',
+      toneDanger: '#9CA3AF',
+      toneNeutral: '#6B7280',
+      logoStrand1: '#F5F6F7',
+      logoStrand2: '#969BA3',
+      logoStrand3: '#E5E7EB',
+      logoStrand4: '#6E7278',
+    },
+  },
+  {
     id: 'editorial-paper',
     name: 'Editorial Paper',
     category: 'Editorial',
@@ -305,6 +333,15 @@ const DEFAULT_STATE: PersistedThemeState = {
 
 function loadThemeState(): PersistedThemeState {
   try {
+    const queryTheme = new URLSearchParams(window.location.search).get('theme');
+    if (queryTheme && BUILTIN_THEMES.some((t) => t.id === queryTheme)) {
+      return {
+        activePresetId: queryTheme,
+        customTokens: {},
+        alwaysShowMarkers: false,
+        sanzo: null,
+      };
+    }
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<PersistedThemeState>;
