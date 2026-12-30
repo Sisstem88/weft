@@ -28,10 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
+      matrix: ${{ steps.meta.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve release tag
+      - name: Resolve release tag and target matrix
         id: meta
         run: |
           if [[ "${{ github.ref }}" == refs/tags/* ]]; then
@@ -39,6 +40,13 @@ jobs:
           else
             echo "tag=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
           fi
+
+          if [[ "${{ inputs.platforms }}" == "macos-only" ]]; then
+            MATRIX='{"include":[{"label":"macos-arm64","platform":"macos-latest","args":"--target aarch64-apple-darwin","rust_target":"aarch64-apple-darwin"},{"label":"macos-x64","platform":"macos-latest","args":"--target x86_64-apple-darwin","rust_target":"x86_64-apple-darwin"}]}'
+          else
+            MATRIX='{"include":[{"label":"macos-arm64","platform":"macos-latest","args":"--target aarch64-apple-darwin","rust_target":"aarch64-apple-darwin"},{"label":"macos-x64","platform":"macos-latest","args":"--target x86_64-apple-darwin","rust_target":"x86_64-apple-darwin"},{"label":"ubuntu-x64","platform":"ubuntu-22.04","args":"","rust_target":""},{"label":"windows-x64","platform":"windows-latest","args":"","rust_target":""}]}'
+          fi
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
 
       - name: Pre-create single draft release
         uses: softprops/action-gh-release@v2
@@ -64,25 +72,7 @@ jobs:
     name: Build Weft (${{ matrix.label }})
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - label: macos-arm64
-            platform: macos-latest
-            args: '--target aarch64-apple-darwin'
-            rust_target: 'aarch64-apple-darwin'
-          - label: macos-x64
-            platform: macos-latest
-            args: '--target x86_64-apple-darwin'
-            rust_target: 'x86_64-apple-darwin'
-          - label: ubuntu-x64
-            platform: ubuntu-22.04
-            args: ''
-            rust_target: ''
-          - label: windows-x64
-            platform: windows-latest
-            args: ''
-            rust_target: ''
-    if: ${{ inputs.platforms != 'macos-only' || startsWith(matrix.label, 'macos-') }}
+      matrix: ${{ fromJson(needs.prepare-release.outputs.matrix) }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
