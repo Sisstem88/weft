@@ -10,6 +10,13 @@ on:
         description: 'Release tag to create or update as draft (e.g. v0.1.0)'
         required: true
         default: 'v0.1.0'
+      platforms:
+        description: 'Which platforms to build'
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - 'macos-only'
 
 permissions:
   contents: read
@@ -45,7 +52,7 @@ jobs:
             Spreadsheets are not the answer for tracking real work. Structured local trackers that weave together through shared entities, backed by DuckDB and a built-in MCP server.
 
             ### Included Installers
-            - **macOS**: `.dmg` (Universal Apple Silicon & Intel)
+            - **macOS**: `.dmg` (Apple Silicon `aarch64` & Intel `x64`)
             - **Windows**: `.exe` & `.msi`
             - **Linux**: `.AppImage`, `.deb`, & `.rpm`
           tag_name: ${{ steps.meta.outputs.tag }}
@@ -54,17 +61,28 @@ jobs:
     needs: [prepare-release]
     permissions:
       contents: write
-    name: Build Weft (${{ matrix.platform }})
+    name: Build Weft (${{ matrix.label }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-latest
-            args: '--target universal-apple-darwin'
-          - platform: ubuntu-22.04
+          - label: macos-arm64
+            platform: macos-latest
+            args: '--target aarch64-apple-darwin'
+            rust_target: 'aarch64-apple-darwin'
+          - label: macos-x64
+            platform: macos-latest
+            args: '--target x86_64-apple-darwin'
+            rust_target: 'x86_64-apple-darwin'
+          - label: ubuntu-x64
+            platform: ubuntu-22.04
             args: ''
-          - platform: windows-latest
+            rust_target: ''
+          - label: windows-x64
+            platform: windows-latest
             args: ''
+            rust_target: ''
+    if: ${{ inputs.platforms != 'macos-only' || startsWith(matrix.label, 'macos-') }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +94,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ matrix.rust_target }}
 
       - name: Install Linux Tauri system dependencies
         if: matrix.platform == 'ubuntu-22.04'
