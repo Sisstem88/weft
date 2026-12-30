@@ -4,9 +4,9 @@
 
 # Weft
 
-**Local-first operational trackers that weave together cleanly — backed by DuckDB, shared entities, and a built-in MCP server.**
+**Structured local trackers that weave together without spreadsheet chaos. Backed by DuckDB, shared entities, and a built-in MCP server.**
 
-[Website](https://sisstem88.github.io/weft/) &middot; [Releases](https://github.com/Sisstem88/weft/releases) &middot; [User Guide](docs/WEFT_USER_GUIDE.md) &middot; [Changelog](CHANGELOG.md) &middot; [Contributing](CONTRIBUTING.md) &middot; [Security](SECURITY.md) &middot; [Licence](LICENSE)
+[Website](https://sisstem88.github.io/weft/) &middot; [Sisstem88 Suite](https://sisstem88.github.io/) &middot; [Releases](https://github.com/Sisstem88/weft/releases) &middot; [User Guide](docs/WEFT_USER_GUIDE.md) &middot; [Architecture](docs/ARCHITECTURE.md) &middot; [Changelog](CHANGELOG.md) &middot; [Contributing](CONTRIBUTING.md) &middot; [Security](SECURITY.md) &middot; [Licence](LICENSE)
 
 </div>
 
@@ -14,56 +14,59 @@
 
 ## Why Weft?
 
-Spreadsheets start simple, then quietly turn into a mess. People type names three different ways, columns drift, rows vanish without a trace, and trying to connect your Inventory, Sales, RMAs, and Coaching logs means wrestling with fragile VLOOKUPs.
+Spreadsheets are not the answer for tracking real work. They get messy fast, break when someone edits the wrong cell, and were never built to tie your records together. People type names three different ways across five tabs, columns get moved, and lookups snap.
 
-**Weft** replaces those spreadsheets with clean, structured trackers that run 100% locally on your machine. You define your people, customers, products, or suppliers once as shared entities, then link them across as many trackers as you like. Everything sits in a local DuckDB database with a full audit trail and zero cloud lock-in.
+**Weft** gives you something structured and stable instead, running right on your own machine. Add a staff member, customer, product, or supplier once, then pick them from the same clean list across every tracker.
 
-* **Private by default:** Everything stays on your device in a single local DuckDB file. No accounts, no subscriptions, and no telemetry.
-* **Start clean or use a template:** First launch opens to a blank slate. Build from scratch, import a `.csv` / `.xlsx` sheet, or click one of five starter templates (**Inventory**, **Sales Log**, **RMA Tracker**, **Coaching Feedback**, **Disciplinary Log**) already wired to weave together.
-* **Weave trackers through shared entities:** Pick a person, customer, or product from one shared directory. Click any entity to see its full cross-tracker timeline, or switch to the **Weave Map** to see how your trackers connect.
-* **Built for speed:** Pin sticky fields that stay filled between entries, trigger `Alt+1..9` quick-log presets, search with fuzzy dropdowns, and undo mistakes in one click.
-* **Ready for local AI and BI:** Every tracker generates a live read-only SQL view (`v_<slug>`), exports `.parquet` snapshots straight to **Parallax**, and exposes 19 local MCP tools so **Loom** (or any MCP client) can build trackers and log data without touching the cloud.
+* **Your data stays on your machine:** No logins, no monthly fees, and nothing leaves your computer. Everything sits in a local DuckDB database with a full history of what changed.
+* **Clean blank slate or starter templates:** First launch starts completely clear with no fake data to delete. Build your own columns, drop in old `.csv` or `.xlsx` sheets, or pick one of five ready-made templates (**Inventory**, **Sales Log**, **RMA Tracker**, **Coaching Feedback**, **Disciplinary Log**).
+* **Weave trackers together:** Click any person, customer, or product to see their full timeline across every tracker, or open the **Weave Map** to view every link at a glance.
+* **Built for daily speed and safety:** Pin repeating fields so they stay filled between entries, use one-click `Alt+1..9` presets, undo mistakes immediately, and keep every edit recorded automatically.
+* **Works with Parallax and Loom:** Push clean `.parquet` data straight to **[Parallax](https://sisstem88.github.io/Parallax/)** charts without broken VLOOKUPs, or ask **[Loom](https://sisstem88.github.io/Loom/)** in plain English to create trackers and log rows completely offline.
 
 ---
 
 ## What's Inside
 
-* **Trackers** — Fast split-screen entry rail and filterable ledger table with pinned fields, keyboard presets, soft-delete, and CSV export.
-* **Entities & Weave Map** — One shared directory for staff, customers, products, suppliers, or any custom type you add. Flip between the **Directory** table and the visual **Weave Map**, or click any entity for its full history across every tracker.
-* **Builder** — Plain-English schema editor with 1-click starter templates, drag-and-drop `.csv` / `.xlsx` import, read-only SQL query runner, Parallax `.parquet` staging, and portable `.weft.json` workspace backup and restore.
-* **Audit** — Automatic change log recording who created, edited, deleted, or restored every entry.
+* **Trackers:** Fast entry form on the left, searchable ledger table on the right, with pinned fields, presets, undo, and CSV export.
+* **Entities & Weave Map:** One shared list for staff, customers, products, suppliers, or any custom type you add. Switch between the **Directory** table and the visual **Weave Map**, or click any item for its full cross-tracker history.
+* **Builder:** Plain-English column editor with 1-click starter templates, drag-and-drop `.csv` / `.xlsx` import, read-only SQL queries, Parallax `.parquet` exports, and single-file `.weft.json` backups.
+* **Audit:** Full "who changed what" history across every create, edit, soft-delete, and restore.
 
 ---
 
-## Theme Studio & Sanzo Wada Colour Engine
+## Theme Studio & Sanzo Wada Colours
 
-Weft includes a contrast-verified Theme Studio built on Sanzo Wada's *A Dictionary of Colour Combinations*. Pick from curated presets or browse all 348 two-, three-, and four-colour combinations in **Dark Ink** or **Washi Paper** mode. The four-strand Weft logo updates live to match your chosen palette, alongside built-in colourblind-friendly modes.
+Weft includes a built-in Theme Studio with curated presets (including **Sisstem88 Monochrome**) plus all 348 Sanzo Wada two-, three-, and four-colour combinations in **Dark Ink** or **Washi Paper** mode. The four strands of the Weft logo update live to match your palette, alongside colourblind-friendly modes.
 
 ---
 
 ## Local AI & MCP Server
 
-When Weft is open, its embedded MCP server listens locally on:
+When Weft is running, its built-in MCP server listens locally on:
 
 ```
 http://127.0.0.1:8788/mcp
 ```
 
-It uses Streamable HTTP (`POST /mcp`) and stays strictly bound to `127.0.0.1`. Click the **MCP Ready / Active** pill in the top bar to inspect all 19 tools and copy ready-to-paste config for **Loom** or other MCP clients.
+It stays bound strictly to `127.0.0.1` and exposes 19 local tools for building trackers, logging records, managing shared entities, and running read-only SQL queries. Click the **MCP Ready / Active** button in the top-right bar inside Weft to copy the config snippet for **[Loom](https://sisstem88.github.io/Loom/)** or another MCP client.
 
 ---
 
 ## Quick Start
 
-### Native Desktop App
-Download the installer for **macOS** (`.dmg`), **Windows** (`.exe` / `.msi`), or **Linux** (`.AppImage` / `.deb` / `.rpm`) from **[GitHub Releases](https://github.com/Sisstem88/weft/releases)**.
+### Native Desktop App (v0.1.0 Beta)
+Download the installer from **[GitHub Releases](https://github.com/Sisstem88/weft/releases)**:
+* **macOS:** `.dmg` *(x64, runs on Intel Macs and Apple Silicon via Rosetta)*
+* **Windows:** `.exe` & `.msi`
+* **Linux:** `.AppImage`, `.deb`, & `.rpm`
 
 ### Build & Run From Source
 
 #### Requirements
 * **Node.js** 20+ and **npm**
 * **Rust** 1.80+ (`rustup default stable`)
-* On Linux: `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`
+* On Linux: `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libsoup-3.0-dev`, `libjavascriptcoregtk-4.1-dev`, `libfuse2`
 
 ```bash
 git clone https://github.com/Sisstem88/weft.git
@@ -73,7 +76,7 @@ npm install
 # Run the native Tauri desktop app
 npm run desktop
 
-# Or run the local HTTP/MCP backend + Vite dev server separately
+# Or run the local HTTP/MCP backend and Vite dev server separately
 cargo run --manifest-path src-tauri/Cargo.toml --bin weft-server
 npm run dev
 ```
@@ -89,9 +92,10 @@ npm run test:rust    # Rust unit, DuckDB, and MCP integration tests
 
 ---
 
-## More Documentation
+## Documentation
 
-* [Weft User Guide](docs/WEFT_USER_GUIDE.md) — Plain-English glossary, real-world tracker examples, and weaving walkthrough.
+* [Weft User Guide](docs/WEFT_USER_GUIDE.md) - Plain-English glossary, real-world tracker examples, and weaving walkthrough.
+* [Architecture & API Reference](docs/ARCHITECTURE.md) - DuckDB schema, REST/IPC routes, and the 19 MCP tools.
 * [Changelog](CHANGELOG.md)
 * [Contributing](CONTRIBUTING.md)
 * [Security Policy](SECURITY.md)
@@ -100,6 +104,6 @@ npm run test:rust    # Rust unit, DuckDB, and MCP integration tests
 
 ## Licence
 
-Released under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-or-later`). Includes the MIT-licensed [`dictionary-of-colour-combinations`](https://github.com/mattdesl/dictionary-of-colour-combinations) dataset for the Sanzo Wada Colour Engine.
+Released under the [GNU General Public License v3.0](LICENSE) (`GPL-3.0-or-later`). Includes the MIT-licensed [`dictionary-of-colour-combinations`](https://github.com/mattdesl/dictionary-of-colour-combinations) dataset for the Sanzo Wada colours.
 
 Copyright &copy; 2026 SISSTEM88.
